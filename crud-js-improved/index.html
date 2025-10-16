@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CRUD App — Improved</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1>Users Manager</h1>
+      <div class="controls">
+        <input id="search" type="search" placeholder="Search by name or email..." />
+        <button id="exportBtn" title="Export users as JSON">Export</button>
+        <button id="importBtn" title="Import users (JSON)">Import</button>
+        <input id="fileInput" type="file" accept="application/json" style="display:none" />
+        <button id="clearAll">Clear All</button>
+      </div>
+    </header>
+
+    <section class="card form-card">
+      <h2 id="formTitle">Add User</h2>
+      <form id="userForm" autocomplete="off">
+        <div class="row">
+          <input id="name" name="name" type="text" placeholder="Full name" required>
+          <input id="email" name="email" type="email" placeholder="Email address" required>
+        </div>
+        <div class="row actions">
+          <button id="submitBtn" type="submit">Add</button>
+          <button id="resetBtn" type="reset">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card list-card">
+      <h2>Users <small id="count">(0)</small></h2>
+      <div class="table-wrap">
+        <table id="userTable" aria-live="polite">
+          <thead>
+            <tr>
+              <th data-key="name">Name</th>
+              <th data-key="email">Email</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="userTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Edit Modal -->
+    <div id="modal" class="modal" aria-hidden="true">
+      <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <h3 id="modalTitle">Edit User</h3>
+        <form id="editForm">
+          <input id="editName" type="text" required>
+          <input id="editEmail" type="email" required>
+          <div class="row actions">
+            <button id="saveEdit" type="submit">Save</button>
+            <button id="cancelEdit" type="button">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <footer class="footer">Simple CRUD — LocalStorage • Responsive • Export/Import</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
